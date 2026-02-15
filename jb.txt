@@ -1,0 +1,48 @@
+We are looking for an AI Systems Engineer to design and build production-grade intelligent systems using Large Language Models (LLMs), Retrieval-Augmented Generation (RAG), and autonomous agent architectures.
+
+Key Responsibilities:
+
+Design and implement end-to-end LLM pipelines
+
+Build RAG-based systems using vector databases (FAISS, Pinecone, Weaviate, etc.)
+
+Develop agentic AI systems capable of tool usage and multi-step reasoning
+
+Integrate LLMs with external APIs, databases, and enterprise tools
+
+Implement embeddings, semantic search, and context retrieval
+
+Design prompt engineering and structured output pipelines
+
+Optimize inference performance and reduce latency
+
+Deploy AI systems using Docker, Kubernetes, or cloud platforms (AWS/GCP/Azure)
+
+Monitor LLM responses and implement evaluation frameworks
+
+Ensure AI system scalability, reliability, and security
+
+
+Preferred Skills:
+
+Experience with multi-agent systems
+
+Knowledge of evaluation metrics for LLMs
+
+Understanding of transformers and embeddings
+
+Experience deploying AI services to cloud
+
+Knowledge of memory mechanisms in agent systems
+
+Experience optimizing prompts for structured outputs
+
+Nice to Have:
+
+Experience in building internal AI copilots
+
+Knowledge of observability tools
+
+Understanding of AI system design patterns
+
+Experience working with unstructured documents (PDFs, logs, etc.)

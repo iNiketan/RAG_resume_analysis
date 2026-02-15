@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            color: #e4e4e7;
+            padding: 2rem;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        a.back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #a78bfa;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        a.back:hover { text-decoration: underline; }
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card {
+            background: rgba(30, 30, 46, 0.8);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+        .card h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #a1a1aa;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .match-score {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .match-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #22c55e;
+        }
+        .match-value.medium { color: #eab308; }
+        .match-value.low { color: #ef4444; }
+        .progress-bar {
+            height: 10px;
+            background: #27272a;
+            border-radius: 5px;
+            overflow: hidden;
+            flex: 1;
+            max-width: 200px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e, #4ade80);
+            border-radius: 5px;
+            transition: width 0.4s ease;
+        }
+        .progress-fill.medium { background: linear-gradient(90deg, #eab308, #facc15); }
+        .progress-fill.low { background: linear-gradient(90deg, #ef4444, #f87171); }
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin: 0.25rem 0.25rem 0 0;
+        }
+        .badge.match {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+        .badge.missing {
+            background: rgba(234, 179, 8, 0.2);
+            color: #facc15;
+            border: 1px solid rgba(234, 179, 8, 0.3);
+        }
+        .recommendations ul {
+            list-style: none;
+        }
+        .recommendations li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.5;
+        }
+        .recommendations li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #6366f1;
+            font-weight: bold;
+        }
+        .empty { color: #52525b; font-style: italic; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back">← Back to analyze another</a>
+        <h1>Resume Analysis Result</h1>
+
+        {% set pct = result.get('match_percentage', 0) %}
+        {% set pct_class = 'low' if pct < 50 else ('medium' if pct < 75 else '') %}
+
+        <div class="card">
+            <h2>Match Score</h2>
+            <div class="match-score">
+                <span class="match-value {{ pct_class }}">{{ "%.0f"|format(pct) }}%</span>
+                <div class="progress-bar">
+                    <div class="progress-fill {{ pct_class }}" style="width: {{ pct }}%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Matching Skills (You have these)</h2>
+            {% if result.get('matching_skills') %}
+                {% for skill in result.matching_skills %}
+                    <span class="badge match">{{ skill }}</span>
+                {% endfor %}
+            {% else %}
+                <p class="empty">None identified</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>Missing Skills (Consider learning)</h2>
+            {% if result.get('missing_skills') %}
+                {% for skill in result.missing_skills %}
+                    <span class="badge missing">{{ skill }}</span>
+                {% endfor %}
+            {% else %}
+                <p class="empty">None identified</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>Recommendations</h2>
+            <div class="recommendations">
+                {% if result.get('recommendations') %}
+                    <ul>
+                        {% for rec in result.recommendations %}
+                            <li>{{ rec }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="empty">No recommendations</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
